@@ -1,25 +1,45 @@
-# Hybrid Retrieval for Retrieval-Augmented Generation
+# Hybrid Retrieval for Retrieval-Augmented Generation (RAG) Using Vector and Graph Databases
 
-Research Project: Comparative Analysis of Vector-only, Graph-only and Hybrid Retrieval.
+An academic research and engineering project investigating **Vector-Only**, **Graph-Only**, and **Hybrid (Vector + Graph)** retrieval pipelines using **Reciprocal Rank Fusion (RRF)** and local Large Language Models (LLMs). Currently being expanded into the **Universal Knowledge Intelligence System (UKIS)** supporting multi-format document ingestion, multimodal processing, and intelligent query routing.
 
-## Technologies
-- Python
-- ChromaDB
-- Neo4j
-- Sentence Transformers
-- Ollama
-- Pandas
-- Matplotlib
+---
 
-## Research Systems
-1. Vector-only RAG
-2. Graph-only RAG
-3. Hybrid RAG (Vector + Graph)
+## Academic Context
 
-## Evaluation
-- Answer Accuracy
-- Evidence Recall@5
-- Faithfulness
-- Citation Coverage
-- P95 Latency
-- Resource Overhead
+* **Degree:** Master of Computer Applications (MCA), Semester III (Academic Year 2026–2027)
+* **Institution:** D. Y. Patil Institute of Master of Computer Applications and Management (DYPIMCAM), Akurdi, Pune
+* **University:** Savitribai Phule Pune University (SPPU)
+* **Team (RP43):**
+  * Anand Raj Yadav (Roll No. 78)
+  * Shruti Ravindra Gaikwad (Roll No. 120)
+  * Nikhil Shyamlal Yadav (Roll No. 33)
+* **Research Guide:** Dr. Vijay Dhawale
+
+---
+
+## System Architecture
+
+```text
+Raw Documents (PDF, DOCX, TXT, CSV, XLSX, JSON)
+        │
+        ▼
+┌───────────────────────────────┐
+│  Document Loader & Chunking   │  (SHA-256 Deduplication, 1000-char chunks, 150 overlap)
+└───────────────┬───────────────┘
+                │
+       ┌────────┴────────┐
+       ▼                 ▼
+┌─────────────┐   ┌─────────────┐
+│  ChromaDB   │   │    Neo4j    │
+│ (384-d Emb) │   │ (KG Graph)  │
+└──────┬──────┘   └──────┬──────┘
+       │ Top-5           │ Top-5
+       └────────┬────────┘
+                ▼
+┌───────────────────────────────┐
+│ Reciprocal Rank Fusion (k=60) │  (Top-10 Fused Context)
+└───────────────┬───────────────┘
+                ▼
+┌───────────────────────────────┐
+│   Ollama (llama3.2:3b) LLM    │  (Evidence-Grounded Answer Generation)
+└───────────────────────────────┘
