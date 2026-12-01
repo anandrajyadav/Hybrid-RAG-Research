@@ -117,25 +117,5 @@ python .\scripts\build_knowledge_graph.py
 # 5. Run Hybrid RAG question answering
 python .\scripts\generate_answer.py
 
-Expansion Roadmap: Universal Knowledge Intelligence System (UKIS)
-[x] Baseline Hybrid RAG: PDF ingestion, ChromaDB indexing, Neo4j KG construction, RRF fusion, and Ollama generation
-
-[ ] Phase 1 — Universal Data Loader: Multi-format ingestion (PDF, DOCX, TXT, CSV, XLSX, XLS, JSON) with metadata preservation
-
-[ ] Phase 2 — Multimodal Processing: Image OCR/captioning, audio transcription, and video frame indexing
-
-[ ] Phase 3 — Knowledge Graph Expansion: Multi-hop graph traversal, entity disambiguation, and source traceability
-
-[ ] Phase 4 — Intelligent Query Router: Automated routing across semantic, relational, and tabular/numerical queries
-
-[ ] Phase 5 — Evaluation & Benchmarking: Standardized comparison of Vector-Only, Graph-Only, and Hybrid retrieval
-
-[ ] Phase 6 — Full-Stack Interface: FastAPI backend and React + TypeScript + Tailwind CSS dashboard
 
 
-### Important Tip (Sync Local Folder)
-Jab aap GitHub website par direct edit karke **Commit changes** karenge, toh aapke local VS Code / PC folder mein purana `README.md` rahega. Isliye agle step mein local folder ko sync rakhne ke liye bas ek baar PowerShell mein `git pull` zaroor run kar lijiyega:
-
-```powershell
-git pull
-Get-Content .\scripts\chunk_documents.py
