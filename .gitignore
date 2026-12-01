@@ -1,0 +1,57 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Vector databases and local storage
+vector_db/
+chroma_db/
+chroma.sqlite3
+
+# Neo4j local files
+.neo4j/
+
+# Dataset files and extracted data
+dataset/raw/
+dataset/processed/
+
+# Logs
+logs/
+*.log
+
+# Generated results
+results/
+evaluation/results/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary and backup files
+*.tmp
+*.bak
+*_backup.py
+
+# Build files
+build/
+dist/
+*.egg-info/

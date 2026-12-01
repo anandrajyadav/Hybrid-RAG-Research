@@ -1,0 +1,36 @@
+# Vector Database
+chromadb
+
+# Graph Database
+neo4j
+
+# Embeddings and Machine Learning
+sentence-transformers
+scikit-learn
+
+# Data Processing
+pandas
+numpy
+
+# Visualization
+matplotlib
+
+# Document Processing
+pypdf
+
+# Environment Configuration
+python-dotenv
+
+# Utilities
+requests
+tqdm
+psutil
+
+# Development and Testing
+jupyter
+ipykernel
+pytest
+python-docx
+openpyxl
+# LLM Integration
+ollama
